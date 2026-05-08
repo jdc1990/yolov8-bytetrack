@@ -1,0 +1,39 @@
+detector:
+  # 模型权重路径（运行 download_weights.py 后自动下载）
+  weights: "weights/yolov8n.pt"
+  # 置信度阈值：低于此值的检测框直接丢弃
+  conf_threshold: 0.25
+  # IoU阈值：NMS时用于过滤重叠框
+  iou_threshold: 0.45
+  # 推理设备：mps=Mac M系列GPU / cuda=NVIDIA GPU / cpu=CPU
+  device: "mps"
+  # 输入图像尺寸
+  imgsz: 640
+
+tracker:
+  # 跟踪阈值：高于此置信度的检测框才用于跟踪
+  track_thresh: 0.5
+  # 跟踪缓冲帧数：轨迹消失后保留多少帧再删除
+  track_buffer: 30
+  # 匹配阈值：IoU > 此值时匹配成功
+  match_thresh: 0.8
+  # 帧率：用于计算跟踪目标消失时间
+  frame_rate: 30
+  # 最小跟踪长度：新轨迹至少跟踪多少帧才算有效
+  min_box_area: 10
+  # 第一层匹配阈值（高置信度检测框）
+  high_match_thresh: 0.8
+  # 第二层匹配阈值（低置信度检测框）
+  low_match_thresh: 0.5
+
+visualization:
+  # 是否显示类别标签
+  show_labels: true
+  # 是否显示置信度
+  show_conf: true
+  # 绘制线宽
+  line_thickness: 2
+  # 颜色方案：BGR格式
+  box_color: [0, 255, 0]
+  # 字体缩放
+  font_scale: 0.5
